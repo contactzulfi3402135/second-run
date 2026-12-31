@@ -1,0 +1,124 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SecondRun — The second run is not free</title><meta name="description" content="Rights desk for creator ads still running after their term ends.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&family=Archivo+Narrow:wght@600;700&family=IBM+Plex+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#171019;color:#f6ead2;font-family:Archivo,Arial,sans-serif}
+a{color:#ffb340}:focus-visible{outline:3px solid #ffb340;outline-offset:3px}
+header{padding:28px 5vw 10px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.logo{font-family:"Archivo Narrow",Archivo,Arial,sans-serif;font-size:28px;font-weight:700;letter-spacing:.04em}.logo b{color:#ffb340}
+.tag{font-family:"IBM Plex Mono",monospace;font-size:12px;opacity:.8}
+.hero{padding:34px 5vw 26px;display:grid;grid-template-columns:1.35fr .65fr;gap:36px;align-items:end}
+h1{font-family:"Archivo Narrow",Archivo,Arial,sans-serif;font-size:clamp(54px,8.5vw,124px);line-height:.88;margin:0;text-transform:uppercase}
+h1 span{color:#ffb340}.lede{font-size:19px;line-height:1.55;max-width:38ch}
+.totals{display:grid;grid-template-columns:1fr 1fr;gap:12px}.total{border:1px dashed #8a6d4b;padding:16px;background:#211624}
+.total b{display:block;font-size:34px;color:#ffb340}.total small{line-height:1.4;display:block}
+.scrub{margin:10px 5vw 28px;background:#0f0a12;border-top:14px dotted #3a2a3f;border-bottom:14px dotted #3a2a3f;padding:22px}
+.scrub label{font-family:"IBM Plex Mono",monospace;font-size:13px}input[type=range]{width:100%;accent-color:#ffb340;height:36px}
+#dateOut{font-size:28px;font-weight:900;color:#ffb340}
+.grid{padding:0 5vw 30px;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.card{text-align:left;background:#241827;color:#f6ead2;border:1px solid #4a344d;padding:14px;cursor:pointer;position:relative;min-height:250px}
+.card:hover{border-color:#ffb340}.phone{aspect-ratio:9/12;background:linear-gradient(160deg,#5b274d,#1d2b4a 60%,#7a3b12);display:flex;align-items:center;justify-content:center;font-size:52px;margin-bottom:12px;position:relative;overflow:hidden}
+.stamp{position:absolute;transform:rotate(-9deg);border:3px solid #ffb340;color:#ffb340;padding:5px 8px;font-family:"Archivo Narrow",Archivo,Arial,sans-serif;font-weight:700;background:rgba(0,0,0,.55);font-size:15px}
+.stamp.ended{border-color:#ff5a4e;color:#ff7a6e}.card h3{margin:4px 0 6px;font-size:19px}.card p{margin:0;opacity:.85;line-height:1.45;font-size:14px}
+.state{font-family:"IBM Plex Mono",monospace;font-size:12px;color:#ffb340}
+.panel{margin:0 5vw 30px;display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.box{background:#f6ead2;color:#241827;padding:24px}.box h2{font-family:"Archivo Narrow",Archivo,Arial,sans-serif;font-size:36px;margin:0 0 14px;text-transform:uppercase}
+table{width:100%;border-collapse:collapse}td,th{padding:9px 6px;border-bottom:1px solid #d8c49a;text-align:left}
+.bad{color:#b42318;font-weight:700}.ok{color:#177245;font-weight:700}
+label.f{display:block;margin:14px 0 6px;font-weight:700}input[type=number],input[type=text],select,textarea{width:100%;padding:11px;border:1px solid #8a6d4b;font:inherit;background:#fffaf0}
+button.act{background:#ffb340;border:0;padding:13px 18px;font-weight:900;cursor:pointer;margin-top:14px}
+pre{white-space:pre-wrap;background:#171019;color:#f6ead2;padding:16px;line-height:1.55;font-family:"IBM Plex Mono",monospace;font-size:13px;max-height:420px;overflow:auto}
+.pricing{padding:10px 5vw 50px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.price{border:1px dashed #8a6d4b;padding:22px}.price b{font-size:38px;color:#ffb340;display:block}
+footer{padding:26px 5vw 46px;line-height:1.6;opacity:.9}
+@media(max-width:900px){.hero,.panel{grid-template-columns:1fr}.grid{grid-template-columns:1fr 1fr}.pricing{grid-template-columns:1fr}}
+@media(max-width:520px){.grid{grid-template-columns:1fr}h1{font-size:58px}.totals{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style></head><body>
+<header><div class="logo">SECOND<b>RUN</b></div><div class="tag">Sample data · Working demo · Built by Zulfiqar Ali</div></header>
+<section class="hero"><div><h1>The second run <span>is not free.</span></h1><p class="lede">Which creator videos can you still run, where, and until when? Drag the date. Watch the stamps flip. Price the renewal before a creator asks why their face is still in your ad.</p></div>
+<div class="totals"><div class="total"><b id="expiringVal">$0</b><small>renewal value expiring in the next 30 days</small></div><div class="total"><b id="owedVal">$0</b><small>owed for expired-but-live days at the rates below</small></div></div></section>
+
+<section class="scrub"><label for="scrub">Move through the season — <span id="dateOut">15 Jan 2027</span></label>
+<input id="scrub" type="range" min="0" max="89" value="14" aria-label="Date from 1 January to 31 March 2027">
+<div class="tag">1 Jan 2027 — 31 Mar 2027 · Two clocks per asset: contract end and platform access end. They rarely agree.</div></section>
+
+<main class="grid" id="grid" aria-live="polite"></main>
+
+<section class="panel">
+<div class="box"><h2 id="detailTitle">Rights matrix</h2><div id="detail"></div>
+<label class="f" for="baseFee">Base fee paid to creator ($)</label><input id="baseFee" type="number" value="400" min="0">
+<label class="f" for="paidPct">Paid usage renewal: <span id="paidOut">25%</span> of base per 30 days <small>(published range 15–30%)</small></label>
+<input id="paidPct" type="range" min="15" max="30" value="25">
+<label class="f" for="handlePct">Handle ads renewal: <span id="handleOut">35%</span> of base per 30 days <small>(published range 25–50%)</small></label>
+<input id="handlePct" type="range" min="25" max="50" value="35">
+<div id="quote"></div></div>
+
+<div class="box"><h2>Pause-or-pay packet</h2><p>Pick an expired-but-live asset above, then generate the notice. Evidence fields stay honest: no fake auto-detection.</p>
+<label class="f" for="libraryId">Ad Library ID (sample)</label><input id="libraryId" type="text" value="Sample ID 8841207">
+<button class="act" id="makePacket">Generate packet</button> <button class="act" id="copyPacket">Copy packet</button>
+<pre id="packet">Your packet will appear here.</pre>
+<h2 style="margin-top:28px">Add a deal</h2>
+<label class="f" for="newName">Creator / asset name</label><input id="newName" type="text" placeholder="Creator name — video title">
+<label class="f" for="newBrand">Brand</label><input id="newBrand" type="text" placeholder="Brand name">
+<label class="f" for="newEnd">Paid rights end date</label><input id="newEnd" type="text" placeholder="2027-02-14">
+<button class="act" id="addDeal">Add to register</button><p id="addMsg"></p></div>
+</section>
+
+<section class="pricing">
+<div class="price"><small>Rights audit</small><b>$250</b><p>Credited toward the build. Sample of past deals, expired-but-live findings, bundled-grant flags. If a cheap tracker fits you, the audit says so.</p></div>
+<div class="price"><small>Build</small><b>from $950</b><p>Multi-brand register, first 100 deals imported, per-channel end dates, two-clock tracking, renewal rate card, packet templates, white-label client view.</p></div>
+<div class="price"><small>Monthly sweep</small><b>$149/mo</b><p>Ad Library check, expiry warnings, renewal packets prepared under your brand. A human does the sweep; platforms do not expose permission APIs for this.</p></div>
+</section>
+<footer>Sample brands and creators are fictional. Renewal ranges are published guidance, not a standard rate. This is a commercial pause-or-pay tool, not legal advice and not a compliance guarantee. Your contracts control.<br>
+<a href="https://zulfiqarali.tech">Portfolio: zulfiqarali.tech</a> · <a href="mailto:hello.zulfiqarali@outlook.com">hello.zulfiqarali@outlook.com</a></footer>
+
+<script>
+const DAY=86400000, start=new Date(2027,0,1);
+let assets=[
+{name:"Maya R. — Morning routine",brand:"Northwind Skin",fee:400,paidEnd:"2027-01-24",handleEnd:"2027-01-10",organicEnd:"2027-11-02",platform:"Meta access still on",live:true,note:"Contract ended for handle ads. Meta permission does not expire by itself."},
+{name:"Jon K. — Desk setup tour",brand:"Northwind Skin",fee:650,paidEnd:"2027-02-18",handleEnd:"2027-02-18",organicEnd:"2027-08-18",platform:"Spark code ends 2027-02-18",live:true,note:"Clocks agree. Renewal warning goes out 45 days early."},
+{name:"Priya S. — Recipe in 30 seconds",brand:"Harbor Pantry",fee:300,paidEnd:"2026-12-20",handleEnd:"2026-12-20",organicEnd:"2027-06-20",platform:"Spark code ends 2027-12-20",live:true,note:"90-day contract sitting on a 365-day Spark code."},
+{name:"Leo M. — Trail test",brand:"Summit Supply",fee:900,paidEnd:"2027-03-30",handleEnd:"2027-03-30",organicEnd:"2028-03-30",platform:"Meta access on",live:true,note:"Safe this season. Winner worth renewing early."},
+{name:"Ana T. — Unboxing",brand:"Harbor Pantry",fee:250,paidEnd:"2099-01-01",handleEnd:"2099-01-01",organicEnd:"2099-01-01",platform:"Perpetual grant",live:true,note:"Perpetual rights. Nothing owed. Honest no-need."},
+{name:"Sam D. — Before and after",brand:"Northwind Skin",fee:500,paidEnd:"2027-01-09",handleEnd:"2027-01-09",organicEnd:"2027-07-09",platform:"Meta access still on",live:true,note:"Expired and still spending."},
+{name:"Ruth E. — Packing hack",brand:"Summit Supply",fee:350,paidEnd:"2027-02-02",handleEnd:"2027-01-19",organicEnd:"2027-09-02",platform:"Spark code ends 2027-04-19",live:false,note:"Paused on time. Packet kept as proof."},
+{name:"Omar F. — Taste test",brand:"Harbor Pantry",fee:450,paidEnd:"2027-03-12",handleEnd:"2027-02-25",organicEnd:"2027-12-12",platform:"Meta access on",live:true,note:"Handle clock ends first."}];
+let selected=5;
+const $=id=>document.getElementById(id), fmt=d=>d.toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"}), money=n=>"$"+Math.round(n).toLocaleString();
+function curDate(){return new Date(start.getTime()+ +$("scrub").value*DAY)}
+function state(a,d){const end=new Date(a.paidEnd+"T00:00:00");if(a.paidEnd>"2090")return["Perpetual","NOW SHOWING"];if(d>end)return a.live?["Expired — still live","RUN ENDED"]:["Expired — paused","RUN ENDED"];if((end-d)/DAY<=30)return["Expiring soon","NOW SHOWING"];return["Safe","NOW SHOWING"]}
+function rates(){return{paid:+$("paidPct").value/100,handle:+$("handlePct").value/100}}
+function render(){
+ const d=curDate();$("dateOut").textContent=fmt(d);
+ let exp=0,owed=0;const r=rates();
+ $("grid").innerHTML=assets.map((a,i)=>{const[s,stamp]=state(a,d);const end=new Date(a.paidEnd+"T00:00:00");
+  if(s==="Expiring soon")exp+=a.fee*(r.paid+r.handle);
+  if(s==="Expired — still live")owed+=a.fee*(r.paid+r.handle)*Math.max(0,(d-end)/DAY)/30;
+  return `<button class="card" data-i="${i}" aria-label="${a.name}, ${s}"><div class="phone">▶<span class="stamp ${stamp==="RUN ENDED"?"ended":""}">${stamp}</span></div><div class="state">${s}</div><h3>${a.name}</h3><p>${a.brand}<br>Paid rights end ${a.paidEnd>"2090"?"never (perpetual)":fmt(end)}<br>${a.note}</p></button>`}).join("");
+ document.querySelectorAll(".card").forEach(c=>c.onclick=()=>{selected=+c.dataset.i;$("baseFee").value=assets[selected].fee;render()});
+ $("expiringVal").textContent=money(exp);$("owedVal").textContent=money(owed);
+ const a=assets[selected], [s]=state(a,d);
+ $("detailTitle").textContent=a.name;
+ $("detail").innerHTML=`<p><b>${a.brand}</b> · ${s} on ${fmt(d)}</p><table><tr><th>Right</th><th>Ends</th></tr>
+ <tr><td>Paid ads (brand account)</td><td>${a.paidEnd>"2090"?"Perpetual":fmt(new Date(a.paidEnd))}</td></tr>
+ <tr><td>Handle ads (Partnership / Spark)</td><td>${a.handleEnd>"2090"?"Perpetual":fmt(new Date(a.handleEnd))}</td></tr>
+ <tr><td>Organic repost / website</td><td>${a.organicEnd>"2090"?"Perpetual":fmt(new Date(a.organicEnd))}</td></tr>
+ <tr><td>Platform clock</td><td class="${a.platform.includes("still")||a.platform.includes("365")?"bad":"ok"}">${a.platform}</td></tr></table>
+ <p>${a.note}</p><label><input type="checkbox" id="liveToggle" ${a.live?"checked":""}> Still live in ads today</label>`;
+ $("liveToggle").onchange=e=>{a.live=e.target.checked;render()};
+ const fee=+$("baseFee").value||0, per30=fee*(r.paid+r.handle);
+ $("paidOut").textContent=$("paidPct").value+"%";$("handleOut").textContent=$("handlePct").value+"%";
+ $("quote").innerHTML=`<table><tr><th>Renewal</th><th>Quote</th></tr>${[30,60,90].map(n=>`<tr><td>${n} days</td><td><b>${money(per30*n/30)}</b></td></tr>`).join("")}</table>`;
+}
+["scrub","baseFee","paidPct","handlePct"].forEach(id=>$(id).addEventListener("input",render));
+$("makePacket").onclick=()=>{const a=assets[selected],d=curDate(),r=rates(),fee=+$("baseFee").value||a.fee,per30=fee*(r.paid+r.handle);
+ const end=new Date(a.paidEnd), over=Math.max(0,Math.round((d-end)/DAY));
+ $("packet").textContent=`PAUSE-OR-PAY NOTICE — ${a.brand}\nAsset: ${a.name}\nPaid rights ended: ${fmt(end)}\nChecked: ${fmt(d)} · Days past term: ${over}\nEvidence: Ad Library ID ${$("libraryId").value} (sample)\nPlatform clock: ${a.platform}\n\nOption A — Pause now: stop the ad, then remove partner access / let the Spark code lapse. No further charge after pause.\nOption B — Renew: 30 days ${money(per30)} · 60 days ${money(per30*2)} · 90 days ${money(per30*3)}\nAlready-run days: ${money(per30*over/30)}\n\nReply PAUSE or RENEW and we handle the platform steps the same day.\nCommercial notice only — not a legal claim. Contract terms control.`};
+$("copyPacket").onclick=async()=>{try{await navigator.clipboard.writeText($("packet").textContent);$("copyPacket").textContent="Copied"}catch(e){$("copyPacket").textContent="Select text to copy"}};
+$("addDeal").onclick=()=>{const n=$("newName").value.trim(),b=$("newBrand").value.trim(),e=$("newEnd").value.trim();
+ if(!n||!b||!/^\d{4}-\d{2}-\d{2}$/.test(e)){$("addMsg").textContent="Add a name, a brand and an end date like 2027-02-14.";return}
+ assets.push({name:n,brand:b,fee:+$("baseFee").value||400,paidEnd:e,handleEnd:e,organicEnd:e,platform:"Platform clock to check",live:true,note:"Added in this demo session."});
+ selected=assets.length-1;$("addMsg").textContent="Added. Totals and stamps now include it.";render()};
+render();
+</script></body></html>
